@@ -31,7 +31,15 @@ rules:
     paths:
       include: ["crates/adaptadores/src/**/*.rs"]
       exclude: ["crates/adaptadores/src/reloj.rs"]
-    pattern-regex: '\b((Utc|Local|SystemTime|Instant)::now|\.elapsed\s*\(\s*\))'
+    pattern-regex: '\b((Timestamp|ZonedDateTime|SystemTime|Instant)::now|\.elapsed\s*\(\s*\))'
+
+  - id: sin-chrono
+    languages: [regex]
+    severity: ERROR
+    message: "No uses chrono: las fechas son de jiff (ADR 0006)."
+    paths:
+      include: ["crates/**/*.rs", "xtask/**/*.rs", "apps/puesto/src-tauri/**/*.rs"]
+    pattern-regex: '\bchrono(_tz)?\s*(::|;)|\b(use|extern\s+crate)\s+chrono(_tz)?\b'
 
   - id: sin-parsefloat
     languages: [ts, js]

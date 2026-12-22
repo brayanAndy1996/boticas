@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
@@ -13,7 +13,8 @@ pub struct Salud {
     /// Versión del servidor.
     pub version: String,
     /// Hora del servidor en UTC.
-    pub hora: DateTime<Utc>,
+    #[schema(value_type = String, format = DateTime)]
+    pub hora: Timestamp,
     /// Estado de la conexión con la base de datos.
     pub base: EstadoBase,
 }

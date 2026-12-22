@@ -35,7 +35,7 @@ const seccion = (texto, nombre) => texto.split(`\n[${nombre}]\n`)[1]?.split(/\n\
 // --- clippy: una corrida por cada clippy.toml, con un crate temporal fuera del repositorio. ---
 function clippy() {
   const manifiesto = leer("Cargo.toml");
-  const deps = manifiesto.split("\n").filter((l) => /^(sqlx|chrono) = /.test(l)).join("\n");
+  const deps = manifiesto.split("\n").filter((l) => /^(sqlx|jiff) = /.test(l)).join("\n");
   const objetivo = process.env.PROBAR_TARGET_DIR ?? path.join(os.tmpdir(), `boticas-reglas-target-${os.userInfo().uid}`);
   const configs = { raiz: ".", bd: "crates/bd", adaptadores: "crates/adaptadores" };
   for (const [config, carpeta] of Object.entries(configs)) {

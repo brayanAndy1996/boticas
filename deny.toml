@@ -3,12 +3,7 @@
 all-features = false
 
 [advisories]
-ignore = [
-    # chrono marcado sin mantenimiento (aviso, no vulnerabilidad). Es la base de las fechas. Revisar.
-    { id = "RUSTSEC-2026-0543", reason = "chrono: sin reemplazo decidido; aviso de mantenimiento, no vulnerabilidad" },
-    # chrono-tz sin mantenimiento; sin versión corregida. La usa nucleo (FechaLima). Revisar al reemplazarla.
-    { id = "RUSTSEC-2026-0555", reason = "chrono-tz: sin reemplazo decidido; aviso de mantenimiento, no vulnerabilidad" },
-]
+ignore = []
 
 [licenses]
 # Para añadir una licencia hay que revisarla antes: nada de copyleft (GPL, AGPL).

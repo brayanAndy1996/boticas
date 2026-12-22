@@ -6,7 +6,7 @@ const llamada = (e) => `pub fn caso() { let _ = ${e}; }\n`;
 const bien = {
   dinero: "pub fn caso(centimos: i64) -> Option<i64> { centimos.checked_add(1) }\n",
   conexion: "pub fn caso(_url: &str) {}\n",
-  reloj: "pub fn caso(ahora: chrono::DateTime<chrono::Utc>) -> i64 { ahora.timestamp() }\n",
+  reloj: "pub fn caso(ahora: jiff::Timestamp) -> i64 { ahora.as_second() }\n",
   salida: 'use std::io::Write;\npub fn caso() -> std::io::Result<()> { writeln!(std::io::stdout(), "ok") }\n',
 };
 const disTipo = (path, uso = path, salvo = []) => ({
@@ -30,8 +30,8 @@ export const clippy = [
   disTipo("sqlx::pool::PoolOptions", "sqlx::pool::PoolOptions<sqlx::Postgres>", ["bd"]),
   disTipo("sqlx::postgres::PgPoolOptions", "sqlx::postgres::PgPoolOptions", ["bd"]),
   disTipo("sqlx::pool::PoolConnection", "sqlx::pool::PoolConnection<sqlx::Postgres>", ["bd"]),
-  disReloj("chrono::Utc::now", "chrono::Utc::now()"),
-  disReloj("chrono::Local::now", "chrono::Local::now()"),
+  disReloj("jiff::Timestamp::now", "jiff::Timestamp::now()"),
+  disReloj("jiff::ZonedDateTime::now", "jiff::ZonedDateTime::now()"),
   disReloj("std::time::SystemTime::now", "std::time::SystemTime::now()"),
   disReloj("std::time::SystemTime::elapsed", "std::time::UNIX_EPOCH.elapsed()"),
   disReloj("std::time::Instant::now", "std::time::Instant::now()"),
@@ -84,8 +84,15 @@ export const semgrep = {
     ],
   },
   "reloj-fuera-de-reloj": {
-    mal: [["crates/adaptadores/src/pse.rs", "pub fn f() { let _ = chrono::Utc::now(); }\n"]],
-    bien: [["crates/adaptadores/src/reloj.rs", "pub fn f() { let _ = chrono::Utc::now(); }\n"]],
+    mal: [["crates/adaptadores/src/pse.rs", "pub fn f() { let _ = jiff::Timestamp::now(); }\n"]],
+    bien: [["crates/adaptadores/src/reloj.rs", "pub fn f() { let _ = jiff::Timestamp::now(); }\n"]],
+  },
+  "sin-chrono": {
+    mal: [
+      ["crates/x/src/j.rs", "use chrono::Utc;\n"],
+      ["crates/x/src/k.rs", "pub fn f(_: chrono_tz::Tz) {}\n"],
+    ],
+    bien: [["crates/x/src/l.rs", "use jiff::Timestamp;\n"]],
   },
   "sin-parsefloat": {
     mal: [["apps/web/src/a.ts", 'parseFloat("1");\n'], ["packages/ui/src/b.ts", 'Number.parseFloat("1");\n']],

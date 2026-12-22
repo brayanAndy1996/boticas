@@ -10,7 +10,8 @@ workspace = true
 
 [dependencies]
 nucleo.workspace = true
-chrono.workspace = true
+jiff.workspace = true
+jiff-sqlx.workspace = true
 sqlx.workspace = true
 thiserror.workspace = true
 tokio.workspace = true

@@ -7,8 +7,8 @@ disallowed-types = [
 ]
 
 disallowed-methods = [
-    { path = "chrono::Utc::now", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
-    { path = "chrono::Local::now", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
+    { path = "jiff::Timestamp::now", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
+    { path = "jiff::ZonedDateTime::now", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
     { path = "std::time::SystemTime::now", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
     { path = "std::time::SystemTime::elapsed", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
     { path = "std::time::Instant::now", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },

@@ -20,13 +20,12 @@ publish = false
 [workspace.dependencies]
 # Versiones exactas: 3.5 y 6.1 de docs/03-arquitectura.md.
 axum = { version = "=0.8.9" }
-sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "migrate", "macros", "chrono", "uuid"] }
+sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "migrate", "macros", "uuid"] }
 tokio = { version = "=1.53.3", features = ["rt-multi-thread", "macros", "net", "signal", "time", "sync"] }
-utoipa = { version = "=6.0.0", features = ["axum_extras", "chrono", "uuid"] }
-ts-rs = { version = "=12.0.1", features = ["chrono-impl", "uuid-impl", "serde-json-impl"] }
-chrono = { version = "=0.4.45", features = ["clock", "serde", "std"] }
-chrono-tz = { version = "=0.10.4" }
-object_store = { version = "=0.14.2" }
+utoipa = { version = "=6.0.0", features = ["axum_extras", "uuid"] }
+ts-rs = { version = "=12.0.1", features = ["uuid-impl", "serde-json-impl"] }
+jiff = { version = "=1.0.3", features = ["serde", "tzdb-bundle-always"] }
+jiff-sqlx = { version = "=1.0.0", features = ["postgres"] }
 proptest = { version = "=1.12.0" }
 # Utilidades de apoyo (no están en 3.5 ni 6.1; versión publicada hace dos semanas o más).
 serde = { version = "=1.0.230", features = ["derive"] }
