@@ -155,7 +155,7 @@ Cada fila completa "El sistema debe...". Prioridad: **I** imprescindible, **M** 
 
 ## 2. Requerimientos de plataforma (PL)
 
-La fuente los pone casi todos en la primera etapa. Esta división para el piloto es **propuesta, por aprobar**.
+La fuente los pone casi todos en la primera etapa. Esta división para el piloto se aprobó con el backlog (puerta 3, 2026-12-22).
 
 | ID | En el piloto, el sistema debe... |
 |---|---|
@@ -246,7 +246,7 @@ La fuente los pone casi todos en la primera etapa. Esta división para el piloto
 
 Todos están en estado **propuesto, por validar**. Los que tienen QF como validador están además sin responsable (P-02).
 
-**Supuestos comunes:** precios con IGV incluido (S-01); redondeo en efectivo hacia abajo a S/ 0.10 (S-02); tasa total de 18% (S-03); base = importe gravado / 1.18, redondeada a dos decimales (medio hacia arriba); IGV = importe gravado menos base. Ningún producto es controlado. "Variante" es un caso con su propio resultado; donde hay **dos lecturas**, no se programa hasta que el responsable elija.
+**Supuestos comunes:** precios con IGV incluido (S-01); redondeo en efectivo hacia abajo a S/ 0.10 (S-02); tasa total de 18% (S-03); base = importe gravado / 1.18, redondeada a dos decimales (medio hacia arriba); IGV = importe gravado menos base. Ningún producto es controlado. "Variante" es un caso con su propio resultado; donde hay **dos lecturas**, no se programa hasta que el responsable elija. Excepción (D-16): en las reglas sanitarias se programa la más estricta mientras no haya QF.
 
 ### CO-01 · Redondeo en efectivo y con billetera
 

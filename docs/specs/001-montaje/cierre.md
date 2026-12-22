@@ -1,6 +1,6 @@
 # 001 · Cierre
 
-Fusión: PR #1 hacia `main`, pendiente del usuario (puerta 3)
+Fusión: PR #1 hacia `main`, aprobada por el usuario en la puerta 3 (2026-12-22)
 
 ## Decisiones
 
@@ -18,7 +18,7 @@ Tres, en `docs/specs/HALLAZGOS.md`: dos medios (consultas de `bd`, `chrono`) y u
 - Primera tarea: decidir cómo escribe consultas comprobadas un módulo, antes de crear `mod-sincronizacion`.
 - `puesto-nucleo`, `puesto-sim`, `packages/puente-puesto`, el tipo `Operacion`, el generador `nueva-operacion` y el trabajo de mutantes.
 - Ampliar la prueba del canario cuando haya endpoints que reciban datos.
-- Los supuestos 6 y 8 de `03-arquitectura.md` 8.3 pasan a las specs 006 y 009 si se aprueba el backlog.
+- Los supuestos 6 y 8 de `03-arquitectura.md` 8.3 pasan a las specs 006 y 009.
 
 ## Avisos para quien siga
 

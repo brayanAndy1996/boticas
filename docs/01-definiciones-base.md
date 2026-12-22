@@ -164,6 +164,9 @@ Un nombre por concepto. Las specs, pantallas y mensajes usan estos términos y n
 | D-11 | El PSE se elige antes de la spec de comprobantes, con ambiente de pruebas, numeración sin internet y contenido claro de la boleta impresa | Decidido |
 | D-12 | Rama `main`; cada spec entra por pull request | Decidido |
 | D-13 | El desarrollo de las specs de producto (desde la 002) se hace en otra conversación, que empieza al aprobarse el backlog | Decidido |
+| D-14 | Backlog aprobado: 47 specs; compromiso hasta el hito 3 y revisión del resto al cerrarlo | Decidido |
+| D-15 | Ensayo en la botica al cerrar el hito 3, en paralelo con su sistema actual, sin recetas ni datos de clientes | Decidido |
+| D-16 | Sin QF, las reglas sanitarias con dos lecturas se programan con la más estricta activa, con vigencia, y siguen `pendiente QF` | Decidido |
 
 ## 9. Supuestos
 
@@ -212,7 +215,7 @@ Impacto: **Alto** cambia el alcance o un cálculo; **Medio** cambia una regla; *
 | C-01 | Sin internet: "un día completo" (requerimientos, RG-02), "48 horas" (modelo de datos), "varios días" sin validar suscripción (PL-06) | RNF-01 propone 48 horas. PL-06 es otro asunto y se pospone |
 | C-02 | Pérdida máxima: "hasta el último día trabajado" (RG-04) contra "minutos, no días" (arquitectura). Además, lo no sincronizado se pierde si roban el puesto de caja | RNF-04 separa servidor y equipo |
 | C-03 | RF-016 pide "aplicar las reglas de esa lista" y RF-064 archivar 2 años las recetas de controlados; el MVP no los vende | Se redactan para el MVP: bloquear, y archivar solo receta común |
-| C-04 | La arquitectura pone todos los PL menos PL-12 en la primera etapa | Para el piloto se proponen 7; por aprobar |
+| C-04 | La arquitectura pone todos los PL menos PL-12 en la primera etapa | Para el piloto quedan 7; aprobado con el backlog (puerta 3) |
 | C-05 | La arquitectura permite aprobar recetas en un celular dentro de la botica; el modelo de datos no envía recetas al celular del QF | S-04: solo en el puesto de caja |
 | C-06 | RF-045 exige autorización para todo ajuste; la regla de conteo fija el saldo en el instante contado | CO-09 supone que el saldo cambia al autorizar. Confirmar en 0.3 |
 | C-07 | RF-081 pide enviar "el mismo día"; sin internet se admiten 48 horas | Mismo día si hay conexión; en otro caso, al reconectar y dentro del plazo legal |

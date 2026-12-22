@@ -1,12 +1,21 @@
 # Backlog hasta el piloto
 
-*Paso 0.5. Corte: 2026-12-22. Estado: **por aprobar (puerta 3)**. Los RF, PL y casos de oro (CO) están en `02-requerimientos.md`; las preguntas P-NN, en `01-definiciones-base.md`, sección 10; los módulos M-NN, en `03-arquitectura.md`, sección 1.2.*
+*Paso 0.5. Corte: 2026-12-22. Estado: **aprobado por el usuario (puerta 3), 2026-12-22**. Los RF, PL y casos de oro (CO) están en `02-requerimientos.md`; las preguntas P-NN, en `01-definiciones-base.md`, sección 10; los módulos M-NN, en `03-arquitectura.md`, sección 1.2.*
 
 ## 1. Tamaño, sin adornos
 
-**49 specs: 30 de nivel A, 4 de nivel B, 15 de nivel C y ninguna de nivel D.** Por tamaño: 6 S, 32 M y 11 L. Es mucho para una sola persona: las 34 specs A y B se aprueban una por una, y las 30 A llevan además escenarios ocultos y ataque. La sección 7 dice qué se puede fusionar o recortar.
+**47 specs: 29 de nivel A, 4 de nivel B, 14 de nivel C y ninguna de nivel D.** Por tamaño: 5 S, 30 M y 12 L. Es mucho para una sola persona: las 33 specs A y B se aprueban una por una, y las 29 A llevan además escenarios ocultos y ataque. La sección 7 dice qué se puede fusionar o recortar.
 
 Cubren los 83 RF del MVP y los 7 PL del piloto, cada uno con una sola spec responsable principal.
+
+### Decisiones de la puerta 3 (2026-12-22)
+
+1. Se aprueba el orden completo, pero solo hay compromiso **hasta el hito 3**. Los hitos 4 a 7 se revisan al cerrarlo, con lo aprendido.
+2. Al cerrar el hito 3 se hace un **ensayo en la botica**, en paralelo con su sistema actual, sin recetas, sin datos de clientes y con el PSE en pruebas.
+3. Se unen 026 con 027 y 038 con 039. Los números 027 y 039 quedan sin uso; no se renumera.
+4. No se recortan las specs críticas.
+5. Mientras no haya QF, las reglas sanitarias con dos lecturas se programan con vigencia y con la **lectura más estricta** activa (sección 6).
+6. Cada spec se aprueba por separado antes de escribir su código: esta puerta no las aprueba.
 
 ## 2. Cómo leer las tablas
 
@@ -62,8 +71,7 @@ Cubren los 83 RF del MVP y los 7 PL del piloto, cada uno con una sola spec respo
 | 023 Envío al PSE y conservación | A | M | M-10 (parte) | RF-081, RF-133 | 007, 022 | - | **No empieza:** P-08 (PSE). Confirmar: P-19, años (contador) |
 | 024 Boleta diaria | A | M | M-10 (parte) | RF-083 | 021, 022 | - | **No empieza:** P-06 y P-07 (contador) |
 | 025 Venta completa, con y sin internet | A | L | M-04 (parte) | RF-055 | 015, 021, 023, 024 | - | Confirmar: CO-08, saldo negativo con aviso (dueño) |
-| 026 Pantalla de venta | C | L | M-25 (parte) | RF-052, RF-056, RF-111 | 008, 013, 025 | Caja (escritorio) | Nada |
-| 027 Pantallas de turno y cierre de caja | C | S | M-31 | RF-078 | 021, 026 | Cierre de caja (diseñar), retiros y gastos (diseñar) | Nada |
+| 026 Pantallas de venta y cierre de caja | C | L | M-25 (parte), M-31 | RF-052, RF-056, RF-078, RF-111 | 008, 013, 021, 025 | Caja (escritorio), cierre de caja (diseñar), retiros y gastos (diseñar) | Nada |
 | 028 Impresión de boleta y rótulo | C | M | M-28 | RF-054 | 022, 026 | Boleta y rótulo impresos (diseñar) | No cierra: P-18, equipo y ticketera (dueño); P-08, contenido de la boleta (PSE). Dos lecturas: P-13 (QF) |
 
 ### Hito 4 · Venta con receta (029 a 032)
@@ -89,21 +97,20 @@ Cubren los 83 RF del MVP y los 7 PL del piloto, cada uno con una sola spec respo
 
 | Spec | Nivel | Tam. | Módulos | RF y PL | Depende de | Pantallas | Qué la bloquea |
 |---|---|---|---|---|---|---|---|
-| 038 Libro de ocurrencias, expedientes e incidentes | A | M | M-03 (parte), M-16 (parte) | RF-028, RF-103, RF-112 | 015, 029 | - | Piloto: P-02 (QF), P-14 (abogado) |
-| 039 SRA y plazos | A | M | M-16 (parte) | RF-108, RF-109 | 030, 038 | - | Piloto: P-02 (QF) |
+| 038 Libro de ocurrencias, expedientes, SRA y plazos | A | L | M-03 (parte), M-16 | RF-028, RF-103, RF-108, RF-109, RF-112 | 015, 029, 030 | - | Piloto: P-02 (QF), P-14 (abogado) |
 | 040 Temperatura e incidencias | C | S | M-32 | RF-101, RF-102 | 008, 015, 029 | Temperatura (celular), incidencia (diseñar) | Piloto: P-02 (QF) |
 | 041 Rastreo de lotes y alertas | B | M | M-21 | RF-043, RF-110 | 017, 025 | Alertas (celular), rastreo de un lote (diseñar) | Piloto: P-02 (QF) |
 | 042 Archivo de precios para DIGEMID | A | M | M-18 | RF-093, RF-094 | 012, 014, 037 | - | **No empieza:** P-10, plantilla vigente (usuario, consulta a DIGEMID) |
 | 043 Avisos y recordatorios | B | M | M-22 | RF-040, RF-046, RF-049, RF-095 | 036, 042 | Por vencer (celular), avisos (diseñar) | Nada |
-| 044 Pantallas de cumplimiento | C | M | - (pantallas de M-03, M-16 y M-18) | - | 039, 042 | Reporte de precios a DIGEMID (diseñar), libro, expedientes y SRA (diseñar) | Nada |
-| 045 Panel del dueño y paquete de inspección | B | M | M-23 | RF-107, RF-129 | 027, 033, 040, 041, 043, 044 | Inicio del dueño (celular), panel del dueño (escritorio), paquete (diseñar) | Piloto: P-02, qué pide el inspector (QF) |
+| 044 Pantallas de cumplimiento | C | M | - (pantallas de M-03, M-16 y M-18) | - | 038, 042 | Reporte de precios a DIGEMID (diseñar), libro, expedientes y SRA (diseñar) | Nada |
+| 045 Panel del dueño y paquete de inspección | B | M | M-23 | RF-107, RF-129 | 026, 033, 040, 041, 043, 044 | Inicio del dueño (celular), panel del dueño (escritorio), paquete (diseñar) | Piloto: P-02, qué pide el inspector (QF) |
 
 ### Hito 7 · Listo para la botica (046 a 050)
 
 | Spec | Nivel | Tam. | Módulos | RF y PL | Depende de | Pantallas | Qué la bloquea |
 |---|---|---|---|---|---|---|---|
 | 046 Consulta pública de comprobantes | A | S | M-19 | RF-088 | 023 | Consulta del cliente (diseñar) | Confirmar: si el PSE ya la ofrece (P-08) |
-| 047 Exportación, entrega y eliminación de datos | A | L | M-20 | RF-132, RF-135, PL-11 | 031, 033, 036, 039 | Exportar (diseñar) | No cierra: P-14 (abogado) |
+| 047 Exportación, entrega y eliminación de datos | A | L | M-20 | RF-132, RF-135, PL-11 | 031, 033, 036, 038 | Exportar (diseñar) | No cierra: P-14 (abogado) |
 | 048 Actualización y vigilancia de equipos | B | M | M-24, M-33 (parte) | PL-07, PL-10 | 009, 026 | Panel del operador (diseñar) | Nada |
 | 049 Producción y respaldo | A | M | - (despliegue) | - | 009, 048 | - | Usuario: contratar y aprobar el gasto (D-06, D-09) |
 | 050 Piloto en la botica | C | M | - (puesta en marcha) | - | Todas | - | **No empieza:** P-01 y P-17 (dueño), P-02 (QF), P-14 (abogado), P-15 (usuario) |
@@ -173,28 +180,28 @@ No agrega funciones. Incluye instalar en la PC real, cargar existencias, capacit
 
 | Si no responde | Se detiene | Puede avanzar |
 |---|---|---|
-| Contador (P-04, P-05, P-06, P-07 y el ejemplo de nota de crédito) | 020 y todo lo que depende de ella: 20 specs, con toda la venta | 29 specs: 002 a 019, 029, 030, 034, 036 a 040 y 042 a 044 |
-| PSE (P-08) | 022 y lo que depende de ella: 18 specs | Las 29 anteriores más 020 y 021 |
-| QF (P-02 y las reglas `pendiente QF`) | Solo la 050 | Las otras 48, con riesgo de corregir después 011, 015, 028 a 034, 036 y 038 a 041 |
-| DIGEMID (P-10) | 012 y 042 a 045, además de la 050 | Las otras 43. La 011 avanza con una lista de ejemplo |
-| Dueño (P-03) | 020 y 022, igual que el contador | Las mismas 29. P-01 y P-17 no frenan specs, pero pueden cambiar el alcance: conviene preguntarlas hoy |
+| Contador (P-04, P-05, P-06, P-07 y el ejemplo de nota de crédito) | 020 y todo lo que depende de ella: 19 specs, con toda la venta | 28 specs: 002 a 019, 029, 030, 034, 036 a 038, 040 y 042 a 044 |
+| PSE (P-08) | 022 y lo que depende de ella: 17 specs | Las 28 anteriores más 020 y 021 |
+| QF (P-02 y las reglas `pendiente QF`) | Solo la 050 | Las otras 46, con riesgo de corregir después 011, 015, 028 a 034, 036 y 038 a 041 |
+| DIGEMID (P-10) | 012 y 042 a 045, además de la 050 | Las otras 41. La 011 avanza con una lista de ejemplo |
+| Dueño (P-03) | 020 y 022, igual que el contador | Las mismas 28. P-01 y P-17 no frenan specs, pero pueden cambiar el alcance: conviene preguntarlas hoy |
 | Abogado (P-14) | El cierre de 047 y el inicio de 050 | Todo lo demás |
 
 **Primeros bloqueos, por orden de llegada:** P-10 en la 012; P-03, P-04 y P-05 en la 020; P-08 y P-07 en la 022.
 
-**Propuestas, por aprobar:**
+**Decidido en la puerta 3:**
 
-- *Dos lecturas sin QF* (P-09, P-11, P-12, P-13): programar la regla con vigencia y dejar activa la lectura más estricta: el envase "vence 12/2026" se bloquea desde el 1/12/2026; el último día de la receta no cuenta; el QF no aprueba sin internet; el blíster entero también lleva rótulo; la receta común se guarda un año. Si el prescriptor no escribió la vigencia, no se vende hasta tener respuesta. `02-requerimientos.md` pide no programar hasta elegir; esto lo relaja solo para reglas sanitarias.
-- *PSE sin elegir*: empezar la 022 con un PSE simulado rompería D-11 y arriesga rehacer 022, 023 y 028. No se recomienda.
+- *Dos lecturas sin QF* (P-09, P-11, P-12, P-13): programar la regla con vigencia y dejar activa la lectura más estricta: el envase "vence 12/2026" se bloquea desde el 1/12/2026; el último día de la receta no cuenta; el QF no aprueba sin internet; el blíster entero también lleva rótulo; la receta común se guarda un año. Si el prescriptor no escribió la vigencia, no se vende hasta tener respuesta. `02-requerimientos.md` pide no programar hasta elegir; esto lo relaja solo para reglas sanitarias. Aprobado.
+- *PSE sin elegir*: empezar la 022 con un PSE simulado rompería D-11 y arriesga rehacer 022, 023 y 028. No se hace.
 
 ## 7. Qué fusionar o recortar
 
-En orden de preferencia. Nada de esto está aplicado.
+En orden de preferencia. Las filas 1 y 2 están **aplicadas**; las demás se reconsideran al cerrar el hito 3, si hace falta.
 
 | N.º | Cambio | Specs | Qué se pierde |
 |---|---|---|---|
-| 1 | Fusionar 026 con 027 | 48 | Nada en funciones; la revisión es más larga |
-| 2 | Fusionar 038 con 039 | 47 | Nada en funciones; un ataque para dos temas de plazos |
+| 1 | Fusionar 026 con 027 (**aplicado**) | 48 | Nada en funciones; la revisión es más larga |
+| 2 | Fusionar 038 con 039 (**aplicado**) | 47 | Nada en funciones; un ataque para dos temas de plazos |
 | 3 | Fusionar 014 con 015 | 46 | Menos espacio para el fallo 3 (vender un vencido). Puede no caber en una conversación |
 | 4 | Fusionar 035 con 036 | 45 | La pantalla de conteo pasa a esperar al contador, que hoy no la frena |
 | 5 | Bajar 016 a B y unirla a 017 | 44 | Escenarios ocultos y ataque del costo. Se compensa revisando márgenes a mano cada mes |
@@ -205,7 +212,7 @@ En orden de preferencia. Nada de esto está aplicado.
 
 Con todo aplicado quedan **42 specs: 25 A, 5 B y 12 C**. Las filas 5 a 9 cambian decisiones ya aprobadas y necesitan un sí expreso.
 
-**Otra vía, sin recortar:** al cerrar el hito 3, ensayar en la botica en paralelo con su sistema actual, sin recetas, sin datos de clientes y con el PSE en pruebas. Da comentarios reales mucho antes; cuesta doble registro al personal y no reemplaza al piloto.
+**Aprobado, sin recortar:** al cerrar el hito 3, ensayar en la botica en paralelo con su sistema actual, sin recetas, sin datos de clientes y con el PSE en pruebas. Da comentarios reales mucho antes; cuesta doble registro al personal y no reemplaza al piloto.
 
 **No se recorta:** 002 a 006, 015, 020, 022, 023, 025, 031 y 049. Son las que evitan los cinco peores fallos.
 

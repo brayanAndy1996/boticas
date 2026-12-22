@@ -506,8 +506,8 @@ Lo de PostgreSQL se probó en la versión 16; el CI lo repetirá en la 18.
 | 3 | La PC de la botica (Windows 10 u 11, 4 GB) mueve el programa y su ticketera imprime | Prueba con equipo real, antes del paso 6 de 1.4 (P-18) |
 | 4 | El lector de códigos del navegador funciona en los celulares de la botica | Spec de recepción y conteo |
 | 5 | El PSE acepta comprobantes numerados y fechados por el puesto, y dice qué debe llevar la boleta impresa antes de la firma | Al elegir PSE (P-08) |
-| 6 | Que el puesto detecte un equipo clonado, una copia restaurada y un cambio de reloj | Spec 002 |
-| 7 | pgBackRest sigue mantenido (solo se vio la 2.50 empaquetada en Ubuntu 24.04) | Spec 001 |
-| 8 | El ritmo medido se sostiene en el disco del VPS | Spec 002 |
-| 9 | La latencia desde Lima es aceptable para la web | Spec 001 |
+| 6 | Que el puesto detecte un equipo clonado, una copia restaurada y un cambio de reloj | Spec 006 |
+| 7 | pgBackRest sigue mantenido (solo se vio la 2.50 empaquetada en Ubuntu 24.04) | Spec 049 |
+| 8 | El ritmo medido se sostiene en el disco del VPS | Spec 009 |
+| 9 | La latencia desde Lima es aceptable para la web | Spec 009 |
 | 10 | 12 KB por comprobante y el tamaño de las recetas escaneadas | Primer mes del piloto |
