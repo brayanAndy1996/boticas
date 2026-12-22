@@ -20,7 +20,7 @@ Verificación de T12 (rol tester), 2026-12-22, sobre `46c4524` (rama `spec/001-m
 | 10 | en una copia: `cargo xtask nuevo-modulo ejemplo`, compilar, CA-3, migrar; `verificar-limites` | 0; 1 con el caso malo | módulo compila, pasa CA-3 y migra en base propia (luego borrada) | cumple |
 | 11 | `node --test .claude/hooks/` e intentos con subagentes reales | 0 | 11/11; denegados y permitidos como pide el criterio | cumple (ver hallazgo del hook) |
 | 12 | | | | se comprueba en T13 |
-| 13 | | | | se comprueba en T13 |
+| 13 | sesión nueva con el prompt del Anexo C, solo lectura, sin contexto previo | 0 | respondió bien qué está hecho, qué sigue, entorno, pruebas por paquete, límites de los seis roles y qué no se puede programar; detectó además que faltaba `cierre.md` | cumple |
 
 ## Hallazgo: el hook deja pasar una escritura que debía denegar
 
