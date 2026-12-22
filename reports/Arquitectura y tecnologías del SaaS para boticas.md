@@ -1,5 +1,7 @@
 # Arquitectura y tecnologías del SaaS para boticas
 
+> **Plan previo, reemplazado en parte.** Manda `docs/03-arquitectura.md`; los cambios y sus razones están en su sección 8. Este documento se conserva por la investigación de SUNAT, datos personales y modalidades de venta.
+
 *Plan técnico, sin código. Corte: 22 de diciembre de 2026. Los códigos RF remiten al documento "Requerimientos de software para boticas Perú".*
 
 ## 1. Decisiones en una página
