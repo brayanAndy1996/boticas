@@ -13,3 +13,4 @@
 
 | Spec | Nivel | Estado | Tarea actual | Nota (≤ 200 caracteres) |
 | --- | --- | --- | --- | --- |
+| 001 Montaje | D | en curso | T1, T6 y T7 | Rama `spec/001-montaje` |
