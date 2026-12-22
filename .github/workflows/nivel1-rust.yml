@@ -1,0 +1,97 @@
+# Nivel 1 de Rust: cada push salvo a main (docs/03-arquitectura.md 6.2).
+name: Nivel 1 Rust
+
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "crates/**"
+      - "xtask/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - ".cargo/**"
+      - "clippy.toml"
+      - "deny.toml"
+      - ".gitleaks.toml"
+      - ".semgrepignore"
+      - "reglas/**"
+      - "infra/**"
+      - "packages/api-cliente/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - ".github/actions/**"
+      - ".github/workflows/nivel1-rust.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+  SEMGREP_ENABLE_VERSION_CHECK: "0"
+  SEMGREP_SEND_METRICS: "off"
+
+jobs:
+  rust:
+    runs-on: ubuntu-24.04
+    # La primera corrida compila las herramientas; en caliente la meta son 8 minutos.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/preparar
+
+      - name: Secretos en el historial
+        run: gitleaks git --redact
+      - name: Límites por rol en los commits
+        run: node .claude/hooks/limites.mjs --commits origin/main..HEAD
+
+      - name: Caché de compilación
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-nivel1-ubuntu24.04-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: cargo-nivel1-ubuntu24.04-
+
+      - name: Instalar paquetes de Node
+        run: pnpm install --frozen-lockfile
+      - name: Formato
+        run: cargo fmt --check
+      - name: Dependencias
+        run: cargo deny check
+      - name: Semgrep
+        run: semgrep scan --config reglas/semgrep --error --metrics=off
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Compilar
+        run: cargo build --workspace --locked
+
+      - name: PostgreSQL 18 con los roles
+        run: bash infra/local.sh base
+      - name: Pruebas
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/boticas
+        run: |
+          cargo nextest run --workspace --locked
+          cargo test --doc --workspace --locked
+      - name: Cobertura de nucleo
+        run: cargo llvm-cov nextest -p nucleo --locked --fail-under-lines 90
+
+      - name: Contratos sin diferencias y límites entre módulos
+        run: |
+          cargo xtask generar-contratos
+          git diff --exit-code
+          test -z "$(git status --porcelain -- packages/api-cliente)"
+          cargo xtask verificar-limites

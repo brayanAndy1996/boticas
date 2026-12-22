@@ -1,0 +1,76 @@
+# Entorno local y de CI: PostgreSQL 18, roles, migraciones, servidor y Caddy (spec 001, CA-8).
+# Se maneja con infra/local.sh. Las claves por defecto son solo para local y CI.
+name: boticas
+
+services:
+  postgres:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: boticas
+      POSTGRES_PASSWORD: ${CLAVE_POSTGRES:-postgres}
+    ports:
+      - "127.0.0.1:${PUERTO_BASE:-5432}:5432"
+    volumes:
+      - datos:/var/lib/postgresql
+    healthcheck:
+      # Por TCP: el servidor temporal de la inicialización solo atiende por socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "boticas"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  roles:
+    image: postgres:18.7
+    environment:
+      PGPASSWORD: ${CLAVE_POSTGRES:-postgres}
+      CLAVE_MIGRADOR: ${CLAVE_MIGRADOR:-migrador}
+      CLAVE_APP: ${CLAVE_APP:-app}
+    volumes:
+      - ../postgres/roles.sql:/roles.sql:ro
+    entrypoint: ["bash", "-c"]
+    command:
+      - >-
+        exec psql -h postgres -U postgres -d boticas -v ON_ERROR_STOP=1
+        -v clave_migrador="$$CLAVE_MIGRADOR" -v clave_app="$$CLAVE_APP" -f /roles.sql
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  migrar:
+    image: boticas-servidor:local
+    build: &imagen
+      # Carpeta con el binario ya compilado; la prepara infra/local.sh.
+      context: ${CONTEXTO_SERVIDOR:-../../target/imagen}
+      dockerfile_inline: |
+        FROM debian:trixie-slim
+        COPY servidor /usr/local/bin/servidor
+        USER 65534:65534
+        ENTRYPOINT ["/usr/local/bin/servidor"]
+    command: ["migrar"]
+    environment:
+      DATABASE_URL_MIGRADOR: postgres://migrador:${CLAVE_MIGRADOR:-migrador}@postgres:5432/boticas
+    depends_on:
+      roles:
+        condition: service_completed_successfully
+
+  servidor:
+    image: boticas-servidor:local
+    command: ["servir"]
+    environment:
+      DATABASE_URL: postgres://app:${CLAVE_APP:-app}@postgres:5432/boticas
+    depends_on:
+      migrar:
+        condition: service_completed_successfully
+
+  caddy:
+    image: caddy:2.11
+    ports:
+      - "127.0.0.1:8088:8088"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../../apps/web/dist:/srv/web:ro
+    depends_on:
+      - servidor
+
+volumes:
+  datos:

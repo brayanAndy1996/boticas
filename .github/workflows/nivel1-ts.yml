@@ -1,0 +1,63 @@
+# Nivel 1 de TypeScript: cada push salvo a main (docs/03-arquitectura.md 6.2).
+name: Nivel 1 TypeScript
+
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "apps/**"
+      - "!apps/puesto/src-tauri/**"
+      - "packages/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "tsconfig.base.json"
+      - "eslint.config.mjs"
+      - ".gitleaks.toml"
+      - ".semgrepignore"
+      - "reglas/**"
+      - "pruebas/**"
+      - ".claude/**"
+      - "infra/herramientas.sh"
+      - ".github/actions/**"
+      - ".github/workflows/nivel1-ts.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SEMGREP_ENABLE_VERSION_CHECK: "0"
+  SEMGREP_SEND_METRICS: "off"
+
+jobs:
+  typescript:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/preparar
+
+      - name: Secretos en el historial
+        run: gitleaks git --redact
+      - name: Límites por rol en los commits
+        run: node .claude/hooks/limites.mjs --commits origin/main..HEAD
+      - name: Semgrep
+        run: semgrep scan --config reglas/semgrep --error --metrics=off
+
+      - name: Instalar y compilar
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -r build
+      - name: Tipos, lint y pruebas
+        run: |
+          pnpm tipos
+          pnpm lint
+          pnpm -r test
+          node --test .claude/hooks/

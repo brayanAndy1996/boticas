@@ -1,0 +1,62 @@
+name: Preparar herramientas
+description: Rust, herramientas de infra/herramientas.sh (con caché), Node y pnpm.
+
+runs:
+  using: composite
+  steps:
+    - name: Instalar la versión fijada de Rust
+      shell: bash
+      run: |
+        rustup toolchain install
+        echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+    # Compilar nextest, llvm-cov y deny tarda minutos: la clave solo cambia con el script.
+    - name: Recuperar las herramientas
+      id: herramientas
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ~/.cargo/bin/cargo-nextest
+          ~/.cargo/bin/cargo-llvm-cov
+          ~/.cargo/bin/cargo-deny
+          ~/.local/bin/gitleaks
+          ~/.local/bin/semgrep
+          ~/.local/share/boticas-herramientas
+        key: herramientas-ubuntu24.04-${{ hashFiles('infra/herramientas.sh') }}
+
+    - name: Instalar lo que falte
+      shell: bash
+      run: bash infra/herramientas.sh
+
+    # Se guarda ya, para no perder la compilación si falla un paso posterior.
+    - name: Guardar las herramientas
+      if: steps.herramientas.outputs.cache-hit != 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ~/.cargo/bin/cargo-nextest
+          ~/.cargo/bin/cargo-llvm-cov
+          ~/.cargo/bin/cargo-deny
+          ~/.local/bin/gitleaks
+          ~/.local/bin/semgrep
+          ~/.local/share/boticas-herramientas
+        key: ${{ steps.herramientas.outputs.cache-primary-key }}
+
+    - name: Instalar Node
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: "22.24.0"
+        package-manager-cache: false
+
+    - name: Instalar pnpm
+      id: pnpm
+      shell: bash
+      run: |
+        npm install --global pnpm@10.28.0
+        echo "almacen=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+    - name: Caché de paquetes de pnpm
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.pnpm.outputs.almacen }}
+        key: pnpm-ubuntu24.04-${{ hashFiles('pnpm-lock.yaml') }}
