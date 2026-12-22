@@ -8,7 +8,7 @@ Modelos: Haiku = Haiku 5.5, Sonnet = Sonnet 5.6. Ninguna usa Opus: no hay reglas
 | T2 | backend | Sonnet · medium | T1 | — | — | ∥ T3–T7 | hecha |
 | T3 | backend | Sonnet · medium | T1 | — | — | ∥ T2, T4–T7 | hecha |
 | T4 | backend | Sonnet · medium | T1 | — | — | ∥ T2, T3, T5–T7 | hecha |
-| T5 | devops | Sonnet · medium | T1 | — | — | ∥ T2–T4, T6, T7 | pendiente |
+| T5 | devops | Sonnet · medium | T1 | — | — | ∥ T2–T4, T6, T7 | hecha |
 | T6 | devops | Sonnet · medium | — | — | — | ∥ T1–T5, T7 | hecha |
 | T7 | devops | Haiku · medium | — | — | — | ∥ T1–T6 | hecha |
 | T8 | backend | Sonnet · medium | T2, T3, T4, T5, T6 | — | — | ∥ T9 | pendiente |

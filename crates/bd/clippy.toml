@@ -1,0 +1,24 @@
+# Copia de ../../clippy.toml. Única excepción: aquí sí se nombra la conexión.
+# Si cambias el general, cambia este; reglas/probar.sh lo comprueba.
+
+disallowed-types = [
+    { path = "f32", reason = "`f32` es coma flotante: el dinero es `Centimos`, las cantidades `Unidades` y las tasas puntos básicos (ADR 0006)" },
+    { path = "f64", reason = "`f64` es coma flotante: el dinero es `Centimos`, las cantidades `Unidades` y las tasas puntos básicos (ADR 0006)" },
+]
+
+disallowed-methods = [
+    { path = "chrono::Utc::now", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
+    { path = "chrono::Local::now", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
+    { path = "std::time::SystemTime::now", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
+    { path = "std::time::SystemTime::elapsed", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
+    { path = "std::time::Instant::now", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
+    { path = "std::time::Instant::elapsed", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
+]
+
+disallowed-macros = [
+    { path = "std::println", reason = "`println!` no: usa `tracing` (info!, warn!, error!) y envuelve lo sensible en `Secreto` o `DatoPersonal`; para la salida de una herramienta, `writeln!` sobre `std::io::stdout()`" },
+    { path = "std::print", reason = "`print!` no: usa `tracing` (info!, warn!, error!) y envuelve lo sensible en `Secreto` o `DatoPersonal`; para la salida de una herramienta, `writeln!` sobre `std::io::stdout()`" },
+    { path = "std::eprintln", reason = "`eprintln!` no: usa `tracing` (info!, warn!, error!) y envuelve lo sensible en `Secreto` o `DatoPersonal`; para la salida de una herramienta, `writeln!` sobre `std::io::stdout()`" },
+    { path = "std::eprint", reason = "`eprint!` no: usa `tracing` (info!, warn!, error!) y envuelve lo sensible en `Secreto` o `DatoPersonal`; para la salida de una herramienta, `writeln!` sobre `std::io::stdout()`" },
+    { path = "std::dbg", reason = "`dbg!` no: usa `tracing` (info!, warn!, error!) y envuelve lo sensible en `Secreto` o `DatoPersonal`; para la salida de una herramienta, `writeln!` sobre `std::io::stdout()`" },
+]

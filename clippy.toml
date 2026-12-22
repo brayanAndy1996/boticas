@@ -1,0 +1,31 @@
+# Prohibiciones de la sección 4 de docs/03-arquitectura.md (convenciones 1, 3, 4 y 8).
+# Un clippy.toml en una carpeta reemplaza a este: los de bd y adaptadores repiten todo salvo su excepción.
+# float_arithmetic, dbg_macro, print_stdout y print_stderr están en Cargo.toml.
+
+disallowed-types = [
+    { path = "f32", reason = "`f32` es coma flotante: el dinero es `Centimos`, las cantidades `Unidades` y las tasas puntos básicos (ADR 0006)" },
+    { path = "f64", reason = "`f64` es coma flotante: el dinero es `Centimos`, las cantidades `Unidades` y las tasas puntos básicos (ADR 0006)" },
+    { path = "sqlx::Pool", reason = "`sqlx::Pool`: la conexión es privada del crate `bd`: usa `Bd::conectar` y `con_empresa()`" },
+    { path = "sqlx::PgPool", reason = "`sqlx::PgPool`: la conexión es privada del crate `bd`: usa `Bd::conectar` y `con_empresa()`" },
+    { path = "sqlx::PgConnection", reason = "`sqlx::PgConnection`: la conexión es privada del crate `bd`: usa `Bd::conectar` y `con_empresa()`" },
+    { path = "sqlx::pool::PoolOptions", reason = "`sqlx::pool::PoolOptions`: la conexión es privada del crate `bd`: usa `Bd::conectar` y `con_empresa()`" },
+    { path = "sqlx::postgres::PgPoolOptions", reason = "`sqlx::postgres::PgPoolOptions`: la conexión es privada del crate `bd`: usa `Bd::conectar` y `con_empresa()`" },
+    { path = "sqlx::pool::PoolConnection", reason = "`sqlx::pool::PoolConnection`: la conexión es privada del crate `bd`: usa `Bd::conectar` y `con_empresa()`" },
+]
+
+disallowed-methods = [
+    { path = "chrono::Utc::now", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
+    { path = "chrono::Local::now", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
+    { path = "std::time::SystemTime::now", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
+    { path = "std::time::SystemTime::elapsed", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
+    { path = "std::time::Instant::now", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
+    { path = "std::time::Instant::elapsed", reason = "no leas el reloj aquí: recibe un `puertos::Reloj` (adaptadores::reloj)" },
+]
+
+disallowed-macros = [
+    { path = "std::println", reason = "`println!` no: usa `tracing` (info!, warn!, error!) y envuelve lo sensible en `Secreto` o `DatoPersonal`; para la salida de una herramienta, `writeln!` sobre `std::io::stdout()`" },
+    { path = "std::print", reason = "`print!` no: usa `tracing` (info!, warn!, error!) y envuelve lo sensible en `Secreto` o `DatoPersonal`; para la salida de una herramienta, `writeln!` sobre `std::io::stdout()`" },
+    { path = "std::eprintln", reason = "`eprintln!` no: usa `tracing` (info!, warn!, error!) y envuelve lo sensible en `Secreto` o `DatoPersonal`; para la salida de una herramienta, `writeln!` sobre `std::io::stdout()`" },
+    { path = "std::eprint", reason = "`eprint!` no: usa `tracing` (info!, warn!, error!) y envuelve lo sensible en `Secreto` o `DatoPersonal`; para la salida de una herramienta, `writeln!` sobre `std::io::stdout()`" },
+    { path = "std::dbg", reason = "`dbg!` no: usa `tracing` (info!, warn!, error!) y envuelve lo sensible en `Secreto` o `DatoPersonal`; para la salida de una herramienta, `writeln!` sobre `std::io::stdout()`" },
+]
