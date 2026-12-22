@@ -1,0 +1,4 @@
+# Caso malo para `cargo xtask verificar-limites --raiz xtask/casos/limites-malo`: debe fallar.
+[workspace]
+resolver = "3"
+members = ["crates/nucleo", "crates/mod-catalogo", "crates/mod-venta"]

@@ -1,6 +1,6 @@
 # 03 · Arquitectura
 
-*Pasos 0.2 (Riesgo del dominio) y 0.3 (Arquitectura y stack). Corte: 2026-12-22. Estado: **propuesto, pendiente de la puerta 2**.*
+*Pasos 0.2 (Riesgo del dominio) y 0.3 (Arquitectura y stack). Corte: 2026-12-22. Estado: **aprobado por el usuario (puerta 2), 2026-12-22**.*
 
 ## 1. Riesgo del dominio
 
@@ -123,7 +123,7 @@ M-04 no termina en el paso 2: cada módulo que crea operaciones agrega las suyas
 
 ---
 
-*Secciones 2 a 8: paso 0.3 (Arquitectura y stack). Corte: 2026-12-22. Estado: **propuesto, pendiente de la puerta 2**. Critican y reemplazan el plan previo de `reports/`. Las versiones se consultaron hoy en crates.io, registry.npmjs.org y Docker Hub. "Comprobado" quiere decir ejecutado hoy en PostgreSQL 16.16, Rust 1.97 y Node 22; el detalle está en 8.2. Cada decisión cara de revertir tiene su ADR en `docs/adr/`.*
+*Secciones 2 a 8: paso 0.3 (Arquitectura y stack). Corte: 2026-12-22. Estado: **aprobado por el usuario (puerta 2), 2026-12-22**. Critican y reemplazan el plan previo de `reports/`. Las versiones se consultaron hoy en crates.io, registry.npmjs.org y Docker Hub. "Comprobado" quiere decir ejecutado hoy en PostgreSQL 16.16, Rust 1.97 y Node 22; el detalle está en 8.2. Cada decisión cara de revertir tiene su ADR en `docs/adr/`.*
 
 ## 2. Opciones comparadas
 
@@ -289,9 +289,9 @@ Regla: no se fija como base una versión con menos de dos semanas, salvo una cor
 | Tauri · actualizador | 2.13.0 (2026-11-28) · 2.14.1 | La 2.13.1 tiene 10 días; Tauri 3 está en alfa |
 | rusqlite (SQLite) | 0.43.0 (2026-11-15) | La 0.44.0 tiene 12 días |
 | utoipa (OpenAPI) · ts-rs (tipos del puente) | 6.0.0 (2026-09-22) · 12.0.1 (2026-01-31) | `tauri-specta` para Tauri 2 sigue en versión candidata: no se usa |
-| chrono · chrono-tz | 0.4.45 · 0.10.4 | Fechas y hora de Lima |
+| jiff · jiff-sqlx | 1.0.3 (2026-11-24) · 1.0.0 (2026-11-15) | Fechas y hora de Lima. Reemplaza a chrono, declarado sin mantenimiento el 2026-09-14 (RUSTSEC-2026-0543) |
 | argon2 · totp-rs | 0.6.0 · 6.0.0 | Contraseñas, PIN y segundo factor |
-| object_store | 0.14.2 (2026-09-15) | Archivos; trae versión en disco y en memoria para pruebas |
+| object_store | 0.14.2 (2026-09-15) | Archivos; trae versión en disco y en memoria para pruebas. Arrastra `chrono`: se decide en la primera spec que guarde archivos |
 | React · Vite · Vitest | 19.3.1 · 8.4.2 · 5.1.2 | |
 | TypeScript | 6.0.3 (2026-04-16) | La 7 no: `typescript-eslint` 8.77 declara soporte solo hasta 6.0 |
 | orval (cliente desde OpenAPI) | 8.52.0 (2026-12-05) | Genera también los simuladores para las pruebas de pantallas |
@@ -506,8 +506,8 @@ Lo de PostgreSQL se probó en la versión 16; el CI lo repetirá en la 18.
 | 3 | La PC de la botica (Windows 10 u 11, 4 GB) mueve el programa y su ticketera imprime | Prueba con equipo real, antes del paso 6 de 1.4 (P-18) |
 | 4 | El lector de códigos del navegador funciona en los celulares de la botica | Spec de recepción y conteo |
 | 5 | El PSE acepta comprobantes numerados y fechados por el puesto, y dice qué debe llevar la boleta impresa antes de la firma | Al elegir PSE (P-08) |
-| 6 | Que el puesto detecte un equipo clonado, una copia restaurada y un cambio de reloj | Spec 002 |
-| 7 | pgBackRest sigue mantenido (solo se vio la 2.50 empaquetada en Ubuntu 24.04) | Spec 001 |
-| 8 | El ritmo medido se sostiene en el disco del VPS | Spec 002 |
-| 9 | La latencia desde Lima es aceptable para la web | Spec 001 |
+| 6 | Que el puesto detecte un equipo clonado, una copia restaurada y un cambio de reloj | Spec 006 |
+| 7 | pgBackRest sigue mantenido (solo se vio la 2.50 empaquetada en Ubuntu 24.04) | Spec 049 |
+| 8 | El ritmo medido se sostiene en el disco del VPS | Spec 009 |
+| 9 | La latencia desde Lima es aceptable para la web | Spec 009 |
 | 10 | 12 KB por comprobante y el tamaño de las recetas escaneadas | Primer mes del piloto |

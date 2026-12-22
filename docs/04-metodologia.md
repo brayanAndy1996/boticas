@@ -11,6 +11,7 @@ Rige la skill `.claude/skills/metodologia-fabrica/SKILL.md`. El usuario indicó 
 | 3 | 2026-12-22 | La spec 002 es la prueba de sincronización: dos cajas sin internet y un servidor, nivel A | Es el mayor riesgo técnico y puede cambiar la arquitectura | aprobado 2026-12-22 |
 | 4 | 2026-12-22 | Las reglas sanitarias sin validar por un químico farmacéutico llevan la marca `pendiente QF`. No frenan el desarrollo, pero sí el piloto | Hoy no hay QF disponible | aprobado 2026-12-22 |
 | 5 | 2026-12-22 | Mutation testing solo en el núcleo de reglas, no en todo archivo de una spec A | En Rust es lento y el valor está en las reglas | aprobado 2026-12-22 |
+| 6 | 2026-12-22 | Quien implementa puede **leer** las pruebas visibles, pero no editarlas. `holdout/` sigue cerrado | Necesita entender por qué falla una prueba; la metodología original prohíbe también leerlas | aprobado 2026-12-22 (puerta 3) |
 
 ## Lo que no se afloja sin consultar al usuario
 

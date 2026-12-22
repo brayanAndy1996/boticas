@@ -1,0 +1,25 @@
+{
+  "name": "@boticas/api-cliente",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./simuladores": {
+      "types": "./dist/simuladores.d.ts",
+      "default": "./dist/simuladores.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "tipos": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "10.6.0",
+    "msw": "2.15.0"
+  }
+}

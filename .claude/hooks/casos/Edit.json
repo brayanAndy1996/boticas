@@ -1,0 +1,14 @@
+{
+  "hook_event_name": "PreToolUse",
+  "cwd": "/repo",
+  "permission_mode": "auto",
+  "agent_id": "agente-de-ejemplo",
+  "agent_type": "general-purpose",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "/repo/tmp/ejemplo.txt",
+    "old_string": "hola",
+    "new_string": "chau",
+    "replace_all": false
+  }
+}

@@ -1,0 +1,82 @@
+rules:
+  - id: cfg-test-en-src
+    languages: [regex]
+    severity: ERROR
+    message: "No pongas #[cfg(test)] en src/: escribe la prueba en tests/ del crate, contra su interfaz pública."
+    paths:
+      include: ["**/src/**/*.rs"]
+    pattern-regex: '#!?\s*\[\s*cfg(_attr)?\s*\([^\]]*\btest\b(?![-"])'
+
+  - id: now-en-sql-de-modulo
+    languages: [regex]
+    severity: ERROR
+    message: "No uses now() ni equivalentes en el SQL de un módulo: pasa la hora del puertos::Reloj como parámetro."
+    paths:
+      include: ["crates/mod-*/**/*.rs", "crates/mod-*/**/*.sql"]
+    pattern-regex: '(?i)\b((now|clock_timestamp|statement_timestamp|transaction_timestamp|timeofday)\s*\(\s*\)|current_timestamp\b|current_date\b|current_time\b|localtimestamp\b)'
+
+  - id: sin-desactivar-seguridad-por-filas
+    languages: [regex]
+    severity: ERROR
+    message: "No desactives la seguridad por filas: usa con_empresa(); una excepción va en la lista escrita de la prueba del catálogo."
+    paths:
+      include: ["**/*.rs", "**/*.sql"]
+      exclude: ["tests/"]
+    pattern-regex: '(?i)(\bdisable\s+row\s+level\s+security|\bno\s+force\s+row\s+level\s+security|\brow_security\s*(=|\bto\b)\s*''?(off|false)|\bbypassrls\b)'
+
+  - id: reloj-fuera-de-reloj
+    languages: [regex]
+    severity: ERROR
+    message: "No leas el reloj fuera de adaptadores/src/reloj.rs: recibe un puertos::Reloj."
+    paths:
+      include: ["crates/adaptadores/src/**/*.rs"]
+      exclude: ["crates/adaptadores/src/reloj.rs"]
+    pattern-regex: '\b((Timestamp|ZonedDateTime|SystemTime|Instant)::now|\.elapsed\s*\(\s*\))'
+
+  - id: sin-chrono
+    languages: [regex]
+    severity: ERROR
+    message: "No uses chrono: las fechas son de jiff (ADR 0006)."
+    paths:
+      include: ["crates/**/*.rs", "xtask/**/*.rs", "apps/puesto/src-tauri/**/*.rs"]
+    pattern-regex: '\bchrono(_tz)?\s*(::|;)|\b(use|extern\s+crate)\s+chrono(_tz)?\b'
+
+  - id: sin-parsefloat
+    languages: [ts, js]
+    severity: ERROR
+    message: "No uses parseFloat: el dinero se lee y se da formato con @boticas/formato (Centimos)."
+    paths:
+      include: ["apps/**", "packages/**"]
+      exclude: ["packages/formato/"]
+    pattern-either:
+      - pattern: parseFloat(...)
+      - pattern: Number.parseFloat(...)
+
+  - id: sin-tofixed
+    languages: [ts, js]
+    severity: ERROR
+    message: "No uses toFixed: da formato al dinero con @boticas/formato."
+    paths:
+      include: ["apps/**", "packages/**"]
+      exclude: ["packages/formato/"]
+    pattern: $X.toFixed(...)
+
+  - id: sin-new-date-en-pantallas
+    languages: [ts, js]
+    severity: ERROR
+    message: "No leas el reloj en una pantalla: usa la hora que entrega el servidor o el puesto, y @boticas/formato para mostrarla."
+    paths:
+      include: ["apps/*/src/**", "packages/ui/src/**"]
+      exclude: ["*.test.ts", "*.test.tsx"]
+    pattern-either:
+      - pattern: new Date()
+      - pattern: Date.now()
+
+  - id: empresa-solo-con-empresa
+    languages: [regex]
+    severity: ERROR
+    message: "No llames a set_config ni nombres app.empresa_id: la empresa se fija solo con Bd::con_empresa()."
+    paths:
+      include: ["crates/**/*.rs", "crates/**/*.sql", "xtask/**/*.rs", "xtask/**/*.sql"]
+      exclude: ["crates/bd/", "tests/"]
+    pattern-regex: '(?i)(\bapp\.empresa_id\b|\bset_config\b)'

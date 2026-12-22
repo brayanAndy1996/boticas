@@ -1,0 +1,6 @@
+//! Prueba de ejemplo: las pruebas viven en `tests/` y usan solo la interfaz pública.
+
+#[test]
+fn declara_su_esquema() {
+    assert_eq!({{crate}}::ESQUEMA, "{{esquema}}");
+}

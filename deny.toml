@@ -1,0 +1,37 @@
+# cargo deny check. Las reglas se demuestran en reglas/probar.sh.
+[graph]
+all-features = false
+
+[advisories]
+ignore = []
+
+[licenses]
+# Para añadir una licencia hay que revisarla antes: nada de copyleft (GPL, AGPL).
+allow = [
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-3-Clause",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "MIT",
+    "Unicode-3.0",
+    "Zlib",
+]
+# Los crates propios (publish = false) no declaran licencia.
+private = { ignore = true }
+unused-allowed-license = "allow"
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+deny = [
+    { crate = "openssl-sys", reason = "usa rustls en lugar de OpenSSL" },
+    { crate = "native-tls", reason = "usa rustls en lugar de native-tls" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

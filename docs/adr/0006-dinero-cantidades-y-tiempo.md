@@ -27,3 +27,7 @@ Comprobado: en SQLite una columna `NUMERIC(12,2)` sumó 0.1 + 0.2 = 0.3000000000
 ## Cómo se revierte
 
 Es la más cara: toca cada tabla, cada contrato y cada cálculo. Por eso se decide antes de la primera migración. Agregar precisión después (milésimas) es multiplicar por una constante en una migración; volver a decimales de biblioteca sería reescribir `nucleo`.
+
+## Cambio del 2026-12-22
+
+Las fechas usan `jiff` 1.0 y no `chrono`: RUSTSEC-2026-0543 y 0555 declaran sin mantenimiento a `chrono` y `chrono-tz`, y recomiendan `jiff`. Se comprobó con PostgreSQL 18: instante de ida y vuelta exacto y día de Lima correcto con el equipo en otra zona. `utoipa` y `ts-rs` aún no reconocen `jiff` 1.x: en los contratos se declara el tipo a mano (texto con formato fecha-hora). Los nombres de `jiff` 1.0 difieren de los de 0.2 (por ejemplo, `to_zoned_datetime`): conviene consultar su código en vez de recordarlo.

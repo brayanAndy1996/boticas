@@ -1,0 +1,5 @@
+//! Módulo `{{modulo}}`. Solo escribe SQL sobre el esquema `{{esquema}}`; lo demás lo pide
+//! a la interfaz pública de otro módulo.
+
+/// Esquema propio en la base.
+pub const ESQUEMA: &str = "{{esquema}}";

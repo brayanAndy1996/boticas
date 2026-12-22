@@ -1,0 +1,62 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/nucleo",
+    "crates/contratos",
+    "crates/puertos",
+    "crates/adaptadores",
+    "crates/bd",
+    "crates/servidor",
+    "xtask",
+]
+# La cáscara de Tauri tiene su propio espacio de trabajo y su Cargo.lock (spec 001, Decisiones de detalle).
+exclude = ["apps/puesto/src-tauri"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+[workspace.dependencies]
+# Versiones exactas: 3.5 y 6.1 de docs/03-arquitectura.md.
+axum = { version = "=0.8.9" }
+sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "migrate", "macros", "uuid"] }
+tokio = { version = "=1.53.3", features = ["rt-multi-thread", "macros", "net", "signal", "time", "sync"] }
+utoipa = { version = "=6.0.0", features = ["axum_extras", "uuid"] }
+ts-rs = { version = "=12.0.1", features = ["uuid-impl", "serde-json-impl"] }
+jiff = { version = "=1.0.3", features = ["serde", "tzdb-bundle-always"] }
+jiff-sqlx = { version = "=1.0.0", features = ["postgres"] }
+proptest = { version = "=1.12.0" }
+# Utilidades de apoyo (no están en 3.5 ni 6.1; versión publicada hace dos semanas o más).
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = { version = "=1.0.157" }
+thiserror = { version = "=2.0.21" }
+anyhow = { version = "=1.0.105" }
+uuid = { version = "=1.29.3", features = ["v4", "v7", "serde"] }
+clap = { version = "=4.6.10", features = ["derive"] }
+tracing = { version = "=0.1.44" }
+tower = { version = "=0.5.3", features = ["util"] }
+http-body-util = { version = "=0.1.5" }
+regex = { version = "=1.13.2" }
+walkdir = { version = "=2.5.0" }
+tempfile = { version = "=3.27.0" }
+tracing-subscriber = { version = "=0.3.23", features = ["env-filter", "fmt", "json"] }
+
+# Paquetes internos.
+nucleo = { path = "crates/nucleo" }
+contratos = { path = "crates/contratos" }
+puertos = { path = "crates/puertos" }
+adaptadores = { path = "crates/adaptadores" }
+bd = { path = "crates/bd" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+# Convención 1 (dinero sin coma flotante) y convención 8 (sin println! ni dbg!).
+float_arithmetic = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"

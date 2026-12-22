@@ -1,0 +1,166 @@
+# Nivel 2: pull request que no sea borrador, main y a mano (docs/03-arquitectura.md 6.2).
+name: Nivel 2
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore:
+      - "docs/**"
+      - "research_notes/**"
+      - "reports/**"
+      - "CLAUDE.md"
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "research_notes/**"
+      - "reports/**"
+      - "CLAUDE.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+  SEMGREP_ENABLE_VERSION_CHECK: "0"
+  SEMGREP_SEND_METRICS: "off"
+
+jobs:
+  suite:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/preparar
+
+      - name: Secretos en el historial
+        run: gitleaks git --redact
+
+      - name: Caché de compilación
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-nivel2-ubuntu24.04-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: cargo-nivel2-ubuntu24.04-
+
+      - name: Instalar y compilar
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -r build
+          cargo build --workspace --locked
+
+      - name: Lint
+        run: |
+          cargo fmt --check
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+          cargo deny check
+          pnpm lint
+          pnpm tipos
+          semgrep scan --config reglas/semgrep --error --metrics=off
+
+      - name: Reglas demostradas y límites
+        run: |
+          bash reglas/probar.sh
+          node --test .claude/hooks/
+          cargo xtask verificar-limites
+
+      - name: PostgreSQL 18 con los roles
+        run: bash infra/local.sh base
+      - name: Pruebas en dos zonas horarias
+        env:
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/boticas
+        run: |
+          TZ=America/Lima cargo nextest run --workspace --locked
+          TZ=Asia/Tokyo cargo nextest run --workspace --locked
+          cargo test --doc --workspace --locked
+          TZ=America/Lima pnpm -r test
+          TZ=Asia/Tokyo pnpm -r test
+      - name: Cobertura de nucleo
+        run: cargo llvm-cov nextest -p nucleo --locked --fail-under-lines 90
+
+      - name: Contratos sin diferencias
+        run: |
+          cargo xtask generar-contratos
+          git diff --exit-code
+          test -z "$(git status --porcelain -- packages/api-cliente)"
+
+      - name: Compose
+        run: bash infra/local.sh subir
+      - name: Pruebas de extremo a extremo
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          URL_WEB=http://localhost:8088 pnpm e2e
+
+      - name: Registros de Compose
+        if: failure()
+        run: bash infra/local.sh logs > compose.log 2>&1
+      - name: Guardar evidencia del fallo
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fallo-nivel2
+          path: |
+            compose.log
+            target/e2e/
+          retention-days: 3
+          if-no-files-found: ignore
+
+  cascara:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # A mano, o si no se conoce el punto de partida, se compila siempre.
+      - name: ¿Cambió la cáscara?
+        id: cambio
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          cambio=true
+          if [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            git diff --quiet "$BASE...HEAD" -- apps/puesto/src-tauri rust-toolchain.toml .github/workflows/nivel2.yml && cambio=false
+          fi
+          echo "si=$cambio" >> "$GITHUB_OUTPUT"
+
+      - name: Bibliotecas de WebKit
+        if: steps.cambio.outputs.si == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev
+      - if: steps.cambio.outputs.si == 'true'
+        uses: ./.github/actions/preparar
+      - name: Caché de compilación de la cáscara
+        if: steps.cambio.outputs.si == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            apps/puesto/src-tauri/target
+          key: cargo-cascara-ubuntu24.04-${{ hashFiles('apps/puesto/src-tauri/Cargo.lock', 'rust-toolchain.toml') }}
+      - name: Compilar la cáscara
+        if: steps.cambio.outputs.si == 'true'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -r build
+          cargo check --locked --manifest-path apps/puesto/src-tauri/Cargo.toml

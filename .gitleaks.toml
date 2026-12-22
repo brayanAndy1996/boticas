@@ -1,0 +1,3 @@
+# Reglas por defecto de gitleaks. No se agregan excepciones para silenciar un secreto real: se rota.
+[extend]
+useDefault = true

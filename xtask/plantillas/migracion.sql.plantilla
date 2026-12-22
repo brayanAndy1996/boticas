@@ -1,0 +1,3 @@
+-- Migración del módulo {{modulo}}: {{descripcion}}.
+-- Solo nombra el esquema {{esquema}}. Toda tabla nueva declara clase:maestro o clase:hecho,
+-- lleva ENABLE y FORCE ROW LEVEL SECURITY y su política por empresa.

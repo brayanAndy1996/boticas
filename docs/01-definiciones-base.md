@@ -158,6 +158,15 @@ Un nombre por concepto. Las specs, pantallas y mensajes usan estos términos y n
 | D-05 | Puede consultar a un contador y a un dueño de botica. No tiene QF para validar | Decidido |
 | D-06 | Hasta US$ 50 al mes en servidores durante el piloto, sin PSE ni agentes | Decidido |
 | D-07 | Antes de la arquitectura se define el estilo visual, para celular y escritorio (`05-estilo-ui.md`) | Decidido |
+| D-08 | Celular del piloto: web instalable, no app nativa. Sin internet se recibe y se cuenta en el puesto de caja | Decidido |
+| D-09 | Alojamiento fuera del Perú con dos proveedores, dentro de los topes de `03-arquitectura.md` 5.2 | Decidido |
+| D-10 | Se acepta perder lo no enviado si roban o se daña la PC del puesto de caja | Decidido |
+| D-11 | El PSE se elige antes de la spec de comprobantes, con ambiente de pruebas, numeración sin internet y contenido claro de la boleta impresa | Decidido |
+| D-12 | Rama `main`; cada spec entra por pull request | Decidido |
+| D-13 | El desarrollo de las specs de producto (desde la 002) se hace en otra conversación, que empieza al aprobarse el backlog | Decidido |
+| D-14 | Backlog aprobado: 47 specs; compromiso hasta el hito 3 y revisión del resto al cerrarlo | Decidido |
+| D-15 | Ensayo en la botica al cerrar el hito 3, en paralelo con su sistema actual, sin recetas ni datos de clientes | Decidido |
+| D-16 | Sin QF, las reglas sanitarias con dos lecturas se programan con la más estricta activa, con vigencia, y siguen `pendiente QF` | Decidido |
 
 ## 9. Supuestos
 
@@ -169,7 +178,7 @@ Se trabaja con ellos hasta que alguien los corrija.
 | S-02 | La moneda más pequeña que circula es de S/ 0.10; por eso el efectivo se redondea hacia abajo a ese múltiplo |
 | S-03 | La tasa total del IGV es 18% en las fechas de los casos de oro |
 | S-04 | En el MVP el QF aprueba recetas solo en un puesto de caja, no desde su celular (ver C-05) |
-| S-05 | La app móvil del piloto es Android: panel del propietario, recepción, conteo, y temperatura, alertas y SRA del QF |
+| S-05 | El celular del piloto usa la web instalable (D-08): panel del propietario, recepción, conteo, y temperatura, alertas y SRA del QF |
 | S-06 | Una botica hace unas 150 ventas al día y tiene de 1 a 3 puestos de caja |
 | S-07 | La botica piloto conserva en papel lo que el MVP no cubre (reclamos, quejas, POE, capacitación) |
 
@@ -206,7 +215,7 @@ Impacto: **Alto** cambia el alcance o un cálculo; **Medio** cambia una regla; *
 | C-01 | Sin internet: "un día completo" (requerimientos, RG-02), "48 horas" (modelo de datos), "varios días" sin validar suscripción (PL-06) | RNF-01 propone 48 horas. PL-06 es otro asunto y se pospone |
 | C-02 | Pérdida máxima: "hasta el último día trabajado" (RG-04) contra "minutos, no días" (arquitectura). Además, lo no sincronizado se pierde si roban el puesto de caja | RNF-04 separa servidor y equipo |
 | C-03 | RF-016 pide "aplicar las reglas de esa lista" y RF-064 archivar 2 años las recetas de controlados; el MVP no los vende | Se redactan para el MVP: bloquear, y archivar solo receta común |
-| C-04 | La arquitectura pone todos los PL menos PL-12 en la primera etapa | Para el piloto se proponen 7; por aprobar |
+| C-04 | La arquitectura pone todos los PL menos PL-12 en la primera etapa | Para el piloto quedan 7; aprobado con el backlog (puerta 3) |
 | C-05 | La arquitectura permite aprobar recetas en un celular dentro de la botica; el modelo de datos no envía recetas al celular del QF | S-04: solo en el puesto de caja |
 | C-06 | RF-045 exige autorización para todo ajuste; la regla de conteo fija el saldo en el instante contado | CO-09 supone que el saldo cambia al autorizar. Confirmar en 0.3 |
 | C-07 | RF-081 pide enviar "el mismo día"; sin internet se admiten 48 horas | Mismo día si hay conexión; en otro caso, al reconectar y dentro del plazo legal |
