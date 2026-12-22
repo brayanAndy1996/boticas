@@ -1,6 +1,6 @@
 # 03 · Arquitectura
 
-*Pasos 0.2 (Riesgo del dominio) y 0.3 (Arquitectura y stack). Corte: 2026-12-22. Estado: **propuesto, pendiente de la puerta 2**.*
+*Pasos 0.2 (Riesgo del dominio) y 0.3 (Arquitectura y stack). Corte: 2026-12-22. Estado: **aprobado por el usuario (puerta 2), 2026-12-22**.*
 
 ## 1. Riesgo del dominio
 
@@ -123,7 +123,7 @@ M-04 no termina en el paso 2: cada módulo que crea operaciones agrega las suyas
 
 ---
 
-*Secciones 2 a 8: paso 0.3 (Arquitectura y stack). Corte: 2026-12-22. Estado: **propuesto, pendiente de la puerta 2**. Critican y reemplazan el plan previo de `reports/`. Las versiones se consultaron hoy en crates.io, registry.npmjs.org y Docker Hub. "Comprobado" quiere decir ejecutado hoy en PostgreSQL 16.16, Rust 1.97 y Node 22; el detalle está en 8.2. Cada decisión cara de revertir tiene su ADR en `docs/adr/`.*
+*Secciones 2 a 8: paso 0.3 (Arquitectura y stack). Corte: 2026-12-22. Estado: **aprobado por el usuario (puerta 2), 2026-12-22**. Critican y reemplazan el plan previo de `reports/`. Las versiones se consultaron hoy en crates.io, registry.npmjs.org y Docker Hub. "Comprobado" quiere decir ejecutado hoy en PostgreSQL 16.16, Rust 1.97 y Node 22; el detalle está en 8.2. Cada decisión cara de revertir tiene su ADR en `docs/adr/`.*
 
 ## 2. Opciones comparadas
 

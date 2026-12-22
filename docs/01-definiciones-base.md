@@ -158,6 +158,12 @@ Un nombre por concepto. Las specs, pantallas y mensajes usan estos términos y n
 | D-05 | Puede consultar a un contador y a un dueño de botica. No tiene QF para validar | Decidido |
 | D-06 | Hasta US$ 50 al mes en servidores durante el piloto, sin PSE ni agentes | Decidido |
 | D-07 | Antes de la arquitectura se define el estilo visual, para celular y escritorio (`05-estilo-ui.md`) | Decidido |
+| D-08 | Celular del piloto: web instalable, no app nativa. Sin internet se recibe y se cuenta en el puesto de caja | Decidido |
+| D-09 | Alojamiento fuera del Perú con dos proveedores, dentro de los topes de `03-arquitectura.md` 5.2 | Decidido |
+| D-10 | Se acepta perder lo no enviado si roban o se daña la PC del puesto de caja | Decidido |
+| D-11 | El PSE se elige antes de la spec de comprobantes, con ambiente de pruebas, numeración sin internet y contenido claro de la boleta impresa | Decidido |
+| D-12 | Rama `main`; cada spec entra por pull request | Decidido |
+| D-13 | El desarrollo de las specs de producto (desde la 002) se hace en otra conversación, que empieza al aprobarse el backlog | Decidido |
 
 ## 9. Supuestos
 
@@ -169,7 +175,7 @@ Se trabaja con ellos hasta que alguien los corrija.
 | S-02 | La moneda más pequeña que circula es de S/ 0.10; por eso el efectivo se redondea hacia abajo a ese múltiplo |
 | S-03 | La tasa total del IGV es 18% en las fechas de los casos de oro |
 | S-04 | En el MVP el QF aprueba recetas solo en un puesto de caja, no desde su celular (ver C-05) |
-| S-05 | La app móvil del piloto es Android: panel del propietario, recepción, conteo, y temperatura, alertas y SRA del QF |
+| S-05 | El celular del piloto usa la web instalable (D-08): panel del propietario, recepción, conteo, y temperatura, alertas y SRA del QF |
 | S-06 | Una botica hace unas 150 ventas al día y tiene de 1 a 3 puestos de caja |
 | S-07 | La botica piloto conserva en papel lo que el MVP no cubre (reclamos, quejas, POE, capacitación) |
 
