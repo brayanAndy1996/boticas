@@ -19,7 +19,7 @@ Dos mensajes listos para copiar. Las respuestas se anotan en `01-definiciones-ba
 
 > Hola. Estoy haciendo un sistema de ventas para boticas y necesito confirmar cómo se calcula cada caso:
 >
-> 1. **IGV.** Dos productos gravados de S/ 1.00 cada uno, con IGV incluido. ¿La boleta dice base 1.70 e IGV 0.30 (redondeando por línea), o base 1.69 e IGV 0.31 (sobre el total)? (P-04)
+> 1. **IGV.** Dos productos gravados de S/ 1.00 cada uno, con IGV incluido. ¿La boleta dice base 1.70 e IGV 0.30 (redondeando por línea), o base 1.69 e IGV 0.31 (sobre el total)? La diferencia puede crecer: 100 tabletas de S/ 0.10 en líneas separadas dan IGV 2.00 por línea y 1.53 sobre el total. (P-04)
 > 2. **Redondeo.** Una venta de S/ 12.69 se cobra S/ 12.60 en efectivo. ¿La boleta va por 12.69 o por 12.60? ¿Se muestra el redondeo? (P-05)
 > 3. **Pago mixto.** Venta de S/ 27.89: paga 20.00 por Yape y el resto en efectivo. ¿Está bien cobrar 7.80 en efectivo, redondeando solo esa parte? (P-05)
 > 4. **Ventas de hasta S/ 5 sin boleta.** Si hay dos cajas, ¿se emite una sola boleta al final del día por local, o una por caja? (P-06)
