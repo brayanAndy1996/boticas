@@ -74,7 +74,7 @@ Regla de orden: ningún módulo lee las tablas de otro; se piden las cosas entre
 
 **La doble protección:** además del filtro en el código, PostgreSQL rechaza por sí mismo cualquier fila de otra botica (se llama *Row-Level Security*). Condiciones para que funcione de verdad:
 
-1. La aplicación entra a la base con un usuario sin privilegios de dueño, porque el dueño se salta esa regla.
+1. La aplicación entra a la base con un usuario sin privilegios de dueño, porque el dueño se salta esa regla. Además se activa la opción que obliga también al dueño (*FORCE*). Lo comprobé en PostgreSQL 16.
 2. La botica activa se fija dentro de cada transacción, nunca en la conexión, porque las conexiones se reutilizan.
 3. Una prueba automática recorre **todas** las tablas e intenta leer datos de otra botica. Si una tabla nueva no está protegida, no se publica.
 
@@ -108,7 +108,7 @@ Es la parte más difícil del proyecto y la que más conviene probar primero.
 | **Almacén** | Recibir compras y contar inventario escaneando con la cámara (RF-025, RF-044) | 1 |
 | **QF** | Alertas, temperatura, reacciones adversas (RF-101, RF-108 a RF-110) | 1 |
 | **Repartidor** | Entrega con firma del cliente (RF-121) | 2 |
-| **Cliente final** | No por ahora. Bastan WhatsApp y un catálogo web (RF-122, RF-123) | 3 |
+| **Cliente final** | **No tendrá app** (decidido). Más adelante, WhatsApp y un catálogo web (RF-122, RF-123) | - |
 
 **Ojo con las recetas:** la app **no** debe servir para que el QF apruebe recetas desde su casa. El director técnico debe permanecer en el local durante el horario ([DS 014-2011-SA, arts. 11 y 41](https://www.gob.pe/institucion/minsa/normas-legales/243288-014-2011-sa)). La aprobación se hace en la caja o en un celular dentro de la botica.
 
@@ -294,10 +294,9 @@ Dentro de esos rangos se construyen solo los requerimientos marcados como etapa 
 
 | Decisión | Mi propuesta | Quién la confirma |
 |---|---|---|
-| Uso de la app móvil | Dueño, almacén y QF; no para el cliente final | Tú |
 | Modalidad de venta | Servidor exclusivo con mantenimiento anual | Tú |
 | Proveedor PSE | Cotizar tres con las preguntas de la sección 7 | Tú, con sus respuestas |
 | Ubicación del VPS | Medir la demora desde Perú y comparar precios | Fase 0 |
 | Datos de salud en un servidor extranjero | Entregar el trámite preparado a cada botica | Abogado |
 
-El siguiente paso de planificación es el **modelo de datos** y el detalle de la **sincronización**, porque todo lo demás se apoya en ellos.
+El detalle de los datos y de la sincronización está en el documento **"Modelo de datos y sincronización"**.
