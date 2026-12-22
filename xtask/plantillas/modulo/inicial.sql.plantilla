@@ -1,0 +1,32 @@
+-- Migración inicial del módulo {{modulo}}. Sustituye las tablas de ejemplo por las reales.
+-- Cada tabla declara su clase en su comentario: clase:maestro o clase:hecho.
+
+CREATE SCHEMA IF NOT EXISTS {{esquema}};
+GRANT USAGE ON SCHEMA {{esquema}} TO app;
+
+CREATE TABLE {{esquema}}.maestro_ejemplo (
+    id uuid PRIMARY KEY,
+    empresa_id uuid NOT NULL,
+    nombre text NOT NULL
+);
+COMMENT ON TABLE {{esquema}}.maestro_ejemplo IS 'clase:maestro';
+ALTER TABLE {{esquema}}.maestro_ejemplo ENABLE ROW LEVEL SECURITY;
+ALTER TABLE {{esquema}}.maestro_ejemplo FORCE ROW LEVEL SECURITY;
+CREATE POLICY por_empresa ON {{esquema}}.maestro_ejemplo
+    USING (empresa_id = plataforma.empresa_actual())
+    WITH CHECK (empresa_id = plataforma.empresa_actual());
+GRANT SELECT, INSERT, UPDATE, DELETE ON {{esquema}}.maestro_ejemplo TO app;
+
+CREATE TABLE {{esquema}}.hecho_ejemplo (
+    id uuid PRIMARY KEY,
+    empresa_id uuid NOT NULL,
+    detalle text NOT NULL
+);
+COMMENT ON TABLE {{esquema}}.hecho_ejemplo IS 'clase:hecho';
+ALTER TABLE {{esquema}}.hecho_ejemplo ENABLE ROW LEVEL SECURITY;
+ALTER TABLE {{esquema}}.hecho_ejemplo FORCE ROW LEVEL SECURITY;
+CREATE POLICY por_empresa ON {{esquema}}.hecho_ejemplo
+    USING (empresa_id = plataforma.empresa_actual())
+    WITH CHECK (empresa_id = plataforma.empresa_actual());
+-- Los hechos solo se agregan: sin UPDATE, DELETE ni TRUNCATE.
+GRANT SELECT, INSERT ON {{esquema}}.hecho_ejemplo TO app;

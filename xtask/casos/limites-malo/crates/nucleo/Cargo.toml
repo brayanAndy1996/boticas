@@ -1,0 +1,9 @@
+[package]
+name = "nucleo"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# Prohibido: nucleo no depende de ningún módulo.
+[dependencies]
+mod-catalogo = { path = "../mod-catalogo" }
