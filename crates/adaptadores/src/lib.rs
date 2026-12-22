@@ -1,1 +1,3 @@
-// Esqueleto de la spec 001; la lógica llega con su tarea.
+//! Implementaciones de las interfaces de `puertos`.
+
+pub mod reloj;
