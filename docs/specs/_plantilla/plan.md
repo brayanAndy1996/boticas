@@ -10,4 +10,5 @@
 - [ ] ¿Toca fecha u hora? → hora y vigencia (UTC, día de Lima, reloj inyectado)
 - [ ] ¿Debe funcionar sin internet? → operación sin internet y su prueba
 - [ ] ¿Deja registro? → bitácora (qué se guarda, quién y cuándo)
+- [ ] ¿Agrega una dependencia? → `cargo deny check` sin avisos, dos semanas o más de publicada
 - [ ] ¿Usa términos de negocio? → términos del glosario (docs/01-definiciones-base.md, sección 3)

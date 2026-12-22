@@ -289,9 +289,9 @@ Regla: no se fija como base una versión con menos de dos semanas, salvo una cor
 | Tauri · actualizador | 2.13.0 (2026-11-28) · 2.14.1 | La 2.13.1 tiene 10 días; Tauri 3 está en alfa |
 | rusqlite (SQLite) | 0.43.0 (2026-11-15) | La 0.44.0 tiene 12 días |
 | utoipa (OpenAPI) · ts-rs (tipos del puente) | 6.0.0 (2026-09-22) · 12.0.1 (2026-01-31) | `tauri-specta` para Tauri 2 sigue en versión candidata: no se usa |
-| chrono · chrono-tz | 0.4.45 · 0.10.4 | Fechas y hora de Lima |
+| jiff · jiff-sqlx | 1.0.3 (2026-11-24) · 1.0.0 (2026-11-15) | Fechas y hora de Lima. Reemplaza a chrono, declarado sin mantenimiento el 2026-09-14 (RUSTSEC-2026-0543) |
 | argon2 · totp-rs | 0.6.0 · 6.0.0 | Contraseñas, PIN y segundo factor |
-| object_store | 0.14.2 (2026-09-15) | Archivos; trae versión en disco y en memoria para pruebas |
+| object_store | 0.14.2 (2026-09-15) | Archivos; trae versión en disco y en memoria para pruebas. Arrastra `chrono`: se decide en la primera spec que guarde archivos |
 | React · Vite · Vitest | 19.3.1 · 8.4.2 · 5.1.2 | |
 | TypeScript | 6.0.3 (2026-04-16) | La 7 no: `typescript-eslint` 8.77 declara soporte solo hasta 6.0 |
 | orval (cliente desde OpenAPI) | 8.52.0 (2026-12-05) | Genera también los simuladores para las pruebas de pantallas |
