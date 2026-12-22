@@ -1,0 +1,11 @@
+{
+  "hook_event_name": "PreToolUse",
+  "cwd": "/repo",
+  "permission_mode": "auto",
+  "agent_id": "agente-de-ejemplo",
+  "agent_type": "general-purpose",
+  "tool_name": "Read",
+  "tool_input": {
+    "file_path": "/repo/tmp/ejemplo.ipynb"
+  }
+}
