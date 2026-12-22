@@ -1,6 +1,6 @@
 # 02 · Requerimientos
 
-*Paso 0.1 (Descubrimiento). Corte: 2026-12-22. Estado: **propuesto, pendiente de la Puerta humana 1**.*
+*Paso 0.1 (Descubrimiento). Corte: 2026-12-22. Estado: **aprobado por el usuario (puerta 1), 2026-12-22**.*
 
 **Fuente única** de normas, multas, justificaciones y enlaces: `reports/Requerimientos de software para boticas Perú.md` (RF, sección 4) y `reports/Arquitectura y tecnologías del SaaS para boticas.md` (PL, sección 11). Los términos se definen en `01-definiciones-base.md`, sección 3; las preguntas P-NN y supuestos S-NN, en sus secciones 9 y 10.
 

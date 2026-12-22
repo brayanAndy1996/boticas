@@ -1,6 +1,6 @@
 # 01 · Definiciones base
 
-*Paso 0.1 (Descubrimiento). Corte: 2026-12-22. Estado: **propuesto, pendiente de la Puerta humana 1**. Normas, multas y enlaces están en `reports/`; aquí solo se citan los códigos.*
+*Paso 0.1 (Descubrimiento). Corte: 2026-12-22. Estado: **aprobado por el usuario (puerta 1), 2026-12-22**. Normas, multas y enlaces están en `reports/`; aquí solo se citan los códigos.*
 
 Secciones: 1 Problema · 2 Actores · 3 Glosario · 4 Alcance · 5 Restricciones · 6 Integraciones · 7 Datos sensibles · 8 Decisiones · 9 Supuestos · 10 Preguntas abiertas · 11 Contradicciones de las fuentes
 
@@ -157,6 +157,7 @@ Un nombre por concepto. Las specs, pantallas y mensajes usan estos términos y n
 | D-04 | Aprueba y mantiene solo el usuario, con agentes | Decidido |
 | D-05 | Puede consultar a un contador y a un dueño de botica. No tiene QF para validar | Decidido |
 | D-06 | Hasta US$ 50 al mes en servidores durante el piloto, sin PSE ni agentes | Decidido |
+| D-07 | Antes de la arquitectura se define el estilo visual, para celular y escritorio (`05-estilo-ui.md`) | Decidido |
 
 ## 9. Supuestos
 
