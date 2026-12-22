@@ -22,7 +22,8 @@ Usa los términos de `docs/01-definiciones-base.md`, sección 3, y no sus sinón
 ## Preparar el entorno
 1. `bash infra/herramientas.sh` instala las herramientas del repositorio.
 2. Docker no arranca solo en este entorno. Si `docker info` falla, inicia `dockerd` en segundo plano.
-3. Define `DATABASE_URL` hacia PostgreSQL 18. Para levantar Compose local: `bash infra/local.sh subir`.
+3. Base para las pruebas: `bash infra/local.sh base` y `export DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/boticas`. Todo el sistema junto: `bash infra/local.sh subir` (http://localhost:8088).
+4. `pnpm install --frozen-lockfile && pnpm -r build` antes de tipos, lint o pruebas de TypeScript.
 
 ## Comandos
 - Compilar todo: `cargo build --workspace --locked` y `pnpm -r build`.
@@ -46,7 +47,7 @@ El hook de `.claude/hooks/` impide escribir fuera de las carpetas de cada rol. D
 - `docs/03-arquitectura.md`: arquitectura (3), convenciones críticas (4), despliegue (5), pruebas y CI (6).
 - `docs/04-metodologia.md`: ajustes al método. `docs/05-estilo-ui.md`: colores, letra y pantallas.
 - `docs/consultas-validadores.md`: preguntas al contador. `docs/adr/`: decisiones de arquitectura. `docs/diseno/`: diseño.
-- `docs/specs/ESTADO.md`, `ATAQUES.md`, `HALLAZGOS.md`, `METRICAS.md`: tableros.
+- `docs/specs/ESTADO.md`, `BACKLOG.md`, `ATAQUES.md`, `HALLAZGOS.md`, `METRICAS.md`: tableros.
 - `docs/specs/NNN-nombre/`: spec.md, plan.md, tasks.md, resultados.md, cierre.md y holdout/ (solo nivel A).
 - `docs/specs/_plantilla/`: plantillas para una spec nueva.
-- `docs/specs/001-montaje/`: montaje de la fábrica, en curso.
+- `docs/specs/001-montaje/`: montaje de la fábrica; su `cierre.md` lista los pendientes.

@@ -1,6 +1,6 @@
 # Estado
 
-**Fase 0 · Arranque.** Paso actual: 0.4 Montaje de la fábrica (spec 001). Siguiente puerta: 3 (backlog).
+**Fase 0 · Arranque.** El montaje (spec 001) está verificado. **Qué sigue:** puerta 3 (el usuario aprueba `docs/specs/BACKLOG.md`) y después la spec 002, prueba de sincronización, en una conversación nueva.
 
 | Paso | Salida | Estado |
 | --- | --- | --- |
@@ -8,12 +8,12 @@
 | Estilo visual (agregado por el usuario) | `docs/05-estilo-ui.md` y lienzo | aprobado (2026-12-22) |
 | 0.2 Riesgo del dominio | sección en `docs/03-arquitectura.md`, `docs/specs/ATAQUES.md` | aprobado (puerta 2, 2026-12-22) |
 | 0.3 Arquitectura y stack | `docs/03-arquitectura.md`, `docs/adr/` | aprobado (puerta 2, 2026-12-22) |
-| 0.4 Montaje de la fábrica | spec 001 | en curso |
-| 0.5 Backlog | specs numeradas en este tablero | pendiente |
+| 0.4 Montaje de la fábrica | spec 001 | verificado |
+| 0.5 Backlog | `docs/specs/BACKLOG.md` y este tablero | esperando aprobación del usuario (puerta 3) |
 
 | Spec | Nivel | Estado | Tarea actual | Nota (≤ 200 caracteres) |
 | --- | --- | --- | --- | --- |
-| 001 Montaje | D | en curso | T12 y T13 | Rama `spec/001-montaje` |
+| 001 Montaje | D | verificada | T13 cierre | Rama `spec/001-montaje` |
 | 002 Prueba de sincronización | A | por aprobar | - | Dos puestos sin internet y un servidor (CO-08 A y B). Si falla, se revisa la arquitectura. Incluye el hallazgo de consultas en `bd` |
 | 003 Aislamiento entre empresas | A | por aprobar | - | Prueba de todas las tablas y accesos con dos empresas |
 | 004 Usuarios, sesiones y permisos | A | por aprobar | - | Incluye PIN propio e ingreso sin internet en el puesto |
