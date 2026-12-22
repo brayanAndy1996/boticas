@@ -12,7 +12,7 @@ Modelos: Haiku = Haiku 5.5, Sonnet = Sonnet 5.6. Ninguna usa Opus: no hay reglas
 | T6 | devops | Sonnet · medium | — | — | — | ∥ T1–T5, T7 | hecha |
 | T7 | devops | Haiku · medium | — | — | — | ∥ T1–T6 | hecha |
 | T8 | backend | Sonnet · medium | T2, T3, T4, T5, T6 | — | — | ∥ T9 | pendiente |
-| T9 | frontend | Sonnet · medium | T4, T5, T6 | — | — | ∥ T8 | pendiente |
+| T9 | frontend | Sonnet · medium | T4, T5, T6 | — | — | ∥ T8 | hecha |
 | T10 | tester | Sonnet · medium | T8, T9 | — | — | ∥ T11 | pendiente |
 | T11 | devops | Sonnet · medium | T5, T6, T8, T9 | — | — | ∥ T10 | pendiente |
 | T12 | tester | Sonnet · medium | T7, T10, T11 | — | — | — | pendiente |
