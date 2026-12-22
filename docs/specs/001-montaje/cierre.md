@@ -38,6 +38,6 @@ Tres, en `docs/specs/HALLAZGOS.md`: dos medios (consultas de `bd`, `chrono`) y u
 | Rendimiento a la primera | 8 de 12 (67 %). El orquestador completó T1 (dependencias y órdenes que faltaban), T3 (recompilar ante migraciones), T4 (exposición de simuladores) y T9 (un dibujo) |
 | Mutantes muertos | no aplica (nivel D). Cinco sabotajes a mano, cinco detectados |
 | Defectos escapados | 0 (se actualiza si aparecen) |
-| Minutos de CI | Nivel 1, primera corrida: Rust 7:46 y TypeScript 6:23, de los que unos 6 son instalar herramientas. Nivel 2: ver `resultados.md`, CA-12 |
+| Minutos de CI | Nivel 1, primera corrida: Rust 7:46 y TypeScript 6:23, de los que unos 6 son instalar herramientas. Nivel 2: suite 11:40, cáscara 6:53. CA-12 se cumple en parte: ver `resultados.md` |
 
 El 67 % queda bajo el 70 % que la metodología usa como señal. La causa común fue que una tarea no podía tocar archivos que otra poseía; en la 002 conviene que T1 fije también las órdenes y las rutas de exportación.

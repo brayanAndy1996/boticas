@@ -19,7 +19,7 @@ Verificación de T12 (rol tester), 2026-12-22, sobre `46c4524` (rama `spec/001-m
 | 9 | pruebas `bd::aislamiento` y `bd::catalogo` (dentro de CA-2) | 0 | 13 pruebas en verde, incluidas las cuatro tablas delatadas | cumple |
 | 10 | en una copia: `cargo xtask nuevo-modulo ejemplo`, compilar, CA-3, migrar; `verificar-limites` | 0; 1 con el caso malo | módulo compila, pasa CA-3 y migra en base propia (luego borrada) | cumple |
 | 11 | `node --test .claude/hooks/` e intentos con subagentes reales | 0 | 11/11; denegados y permitidos como pide el criterio | cumple (ver hallazgo del hook) |
-| 12 | | | | se comprueba en T13 |
+| 12 | corridas de GitHub sobre `46c4524` (nivel 1) y `05419e8` (nivel 2) | verde | Nivel 1: Rust 7:46 y TypeScript 6:23, en frío. Nivel 2: suite 11:40 y cáscara 6:53. Un segundo push canceló la corrida anterior. Un push solo de documentación no lanza el nivel 1, **pero sí el nivel 2 si el pull request ya trae código** | cumple en parte |
 | 13 | sesión nueva con el prompt del Anexo C, solo lectura, sin contexto previo | 0 | respondió bien qué está hecho, qué sigue, entorno, pruebas por paquete, límites de los seis roles y qué no se puede programar; detectó además que faltaba `cierre.md` | cumple |
 
 ## Hallazgo: el hook deja pasar una escritura que debía denegar
@@ -144,3 +144,8 @@ Al verificar, `git status` del repositorio original estaba limpio (los archivos 
 ## Evidencia adicional (del orquestador, no repetida por T12)
 
 El orquestador saboteó el código en cinco puntos para ver si las pruebas lo detectan: aislamiento al escribir, `UPDATE` sobre un hecho, `Secreto` visible, desborde y zona horaria. Las cinco fueron detectadas.
+
+## CA-12: lo que no se cumple del todo
+
+- GitHub compara los filtros de ruta de un pull request con todos sus cambios, no con el último envío. Por eso un envío solo de documentación repite el nivel 2, unos 12 minutos. Mientras tanto conviene enviar la documentación junto con el código.
+- Unos 6 minutos de cada corrida fueron instalar herramientas sin caché. Una rama nueva solo aprovecha la caché de la rama principal del repositorio, que hoy no es `main`. Al cambiarla, ese costo desaparece salvo la primera vez.
