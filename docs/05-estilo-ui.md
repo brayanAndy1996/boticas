@@ -1,6 +1,6 @@
 # 05 · Estilo y experiencia de uso
 
-*2026-12-22. Estado: **propuesto, pendiente de aprobación del usuario**. Pantallas: [Estilo de la app de boticas](https://claude.ai/artifact/JetpKpFK3aM5ZwZgNXy4mq) (privado del usuario). Este archivo es la referencia para programar; si difiere del lienzo, manda lo último que apruebe el usuario.*
+*2026-12-22. Estado: **aprobado por el usuario, 2026-12-22**. Pantallas: [Estilo de la app de boticas](https://claude.ai/artifact/JetpKpFK3aM5ZwZgNXy4mq) (privado del usuario). Este archivo es la referencia para programar; si difiere del lienzo, manda lo último que apruebe el usuario.*
 
 Origen: dos referencias del usuario (planificador de comidas y tienda de frutas): fondo claro, verde, tarjetas muy redondeadas, imagen de producto grande y botón redondo oscuro.
 
